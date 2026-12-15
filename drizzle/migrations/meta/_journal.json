@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797352708381,
+      "tag": "0000_anga_quotes_admin_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797352722300,
+      "tag": "0001_quote_photos_commercial_group",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797352744476,
+      "tag": "0002_quote_reference_extras_history_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797352758025,
+      "tag": "0003_customers_estimates_agenda",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797352893512,
+      "tag": "0004_specific_services_payments_portal_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797353229741,
+      "tag": "0005_admin_dashboard_reports",
+      "breakpoints": true
+    }
+  ]
+}

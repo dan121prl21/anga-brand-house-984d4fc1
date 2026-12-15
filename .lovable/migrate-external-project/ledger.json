@@ -1,0 +1,72 @@
+[
+ {
+  "capability": "code: pages, design, texts, step flow, loading cover",
+  "source": "anga-brand-house-main.zip (angatemifinal.zip)",
+  "outcome": "imported unchanged into this project; build clean",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "images: three logos",
+  "source": "anga-brand-house-main.zip (owner uploads (transparent PNG))",
+  "outcome": "transparent logos re-uploaded as this project's assets, unchanged",
+  "status": "pending",
+  "next_action": "check in the browser in light and dark theme"
+ },
+ {
+  "capability": "images: hero, service and space photos",
+  "source": "anga-brand-house-main.zip (pointers to another project's storage (unreadable))",
+  "outcome": "copied from the previous project and re-uploaded here",
+  "status": "pending",
+  "next_action": "check in the browser"
+ },
+ {
+  "capability": "schema: quotes, quote_photos, analytics_events, user_roles, admin_emails",
+  "source": "anga-brand-house-main.zip (three drizzle migrations in the archive)",
+  "outcome": "applied byte for byte (migrations 0000-0001)",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "storage: quote-photos bucket",
+  "source": "anga-brand-house-main.zip (original project)",
+  "outcome": "private bucket quote-photos created",
+  "status": "pending",
+  "next_action": "photo upload not exercised"
+ },
+ {
+  "capability": "records: existing quotes",
+  "source": "anga-brand-house-main.zip (original project's database)",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "owner exports the quotes table (CSV/JSON) from the previous project; this project's database starts empty"
+ },
+ {
+  "capability": "auth identities",
+  "source": "anga-brand-house-main.zip (none in the archive)",
+  "outcome": "email sign-in on; lucumi084@gmail.com allow-listed as main administrator",
+  "status": "pending",
+  "next_action": "owner requests the access link at /admin/login; not exercised"
+ },
+ {
+  "capability": "email: quote notification",
+  "source": "anga-brand-house-main.zip (notifyOwner / optional Resend secrets)",
+  "outcome": "preserved (Resend when its secrets exist, otherwise owner notification)",
+  "status": "pending",
+  "next_action": "delivery not exercised; Resend secrets missing"
+ },
+ {
+  "capability": "public phone / WhatsApp",
+  "source": "anga-brand-house-main.zip (src/lib/contact.ts)",
+  "outcome": "kept",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema: customers, estimates, jobs, employees, business_settings, activity_log, quote_status_history",
+  "source": "anga-brand-house-main.zip drizzle migrations 0002-0003",
+  "outcome": "applied byte for byte (migrations 0002-0003); additions in 0004-0005",
+  "status": "verified",
+  "next_action": "none"
+ }
+]

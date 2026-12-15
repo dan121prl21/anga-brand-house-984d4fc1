@@ -1,0 +1,2 @@
+alter table public.quote_photos drop constraint quote_photos_service_group_check;
+alter table public.quote_photos add constraint quote_photos_service_group_check check (service_group in ('commercial','windows','gutters'));

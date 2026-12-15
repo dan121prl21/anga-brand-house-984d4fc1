@@ -10,33 +10,216 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LangRouteImport } from './routes/$lang'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangContactRouteImport } from './routes/$lang.contact'
+import { Route as LangGalleryRouteImport } from './routes/$lang.gallery'
+import { Route as LangPrivacyRouteImport } from './routes/$lang.privacy'
+import { Route as LangQuoteRouteImport } from './routes/$lang.quote'
+import { Route as LangTermsRouteImport } from './routes/$lang.terms'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AdminLoginRouteImport } from './routes/admin_.login'
+import { Route as AdminSetPasswordRouteImport } from './routes/admin_.set-password'
+import { Route as LangServicesIndexRouteImport } from './routes/$lang.services.index'
+import { Route as LangServicesSpecificRouteImport } from './routes/$lang.services.specific'
+import { Route as LangServicesCategoryIndexRouteImport } from './routes/$lang.services.$category.index'
+import { Route as LangServicesCategorySpaceRouteImport } from './routes/$lang.services.$category.$space'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangRoute = LangRouteImport.update({
+  id: '/$lang',
+  path: '/$lang',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangIndexRoute = LangIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangContactRoute = LangContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangGalleryRoute = LangGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangPrivacyRoute = LangPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangQuoteRoute = LangQuoteRouteImport.update({
+  id: '/quote',
+  path: '/quote',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangTermsRoute = LangTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => LangRoute,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin_/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSetPasswordRoute = AdminSetPasswordRouteImport.update({
+  id: '/admin_/set-password',
+  path: '/admin/set-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LangServicesIndexRoute = LangServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangServicesSpecificRoute = LangServicesSpecificRouteImport.update({
+  id: '/services/specific',
+  path: '/services/specific',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangServicesCategoryIndexRoute =
+  LangServicesCategoryIndexRouteImport.update({
+    id: '/services/$category/',
+    path: '/services/$category/',
+    getParentRoute: () => LangRoute,
+  } as any)
+const LangServicesCategorySpaceRoute =
+  LangServicesCategorySpaceRouteImport.update({
+    id: '/services/$category/$space',
+    path: '/services/$category/$space',
+    getParentRoute: () => LangRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$lang': typeof LangRouteWithChildren
+  '/$lang/contact': typeof LangContactRoute
+  '/$lang/gallery': typeof LangGalleryRoute
+  '/$lang/privacy': typeof LangPrivacyRoute
+  '/$lang/quote': typeof LangQuoteRoute
+  '/$lang/terms': typeof LangTermsRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/set-password': typeof AdminSetPasswordRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/services/specific': typeof LangServicesSpecificRoute
+  '/$lang/services/': typeof LangServicesIndexRoute
+  '/$lang/services/$category/$space': typeof LangServicesCategorySpaceRoute
+  '/$lang/services/$category/': typeof LangServicesCategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$lang/contact': typeof LangContactRoute
+  '/$lang/gallery': typeof LangGalleryRoute
+  '/$lang/privacy': typeof LangPrivacyRoute
+  '/$lang/quote': typeof LangQuoteRoute
+  '/$lang/terms': typeof LangTermsRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/set-password': typeof AdminSetPasswordRoute
+  '/$lang': typeof LangIndexRoute
+  '/$lang/services/specific': typeof LangServicesSpecificRoute
+  '/$lang/services': typeof LangServicesIndexRoute
+  '/$lang/services/$category/$space': typeof LangServicesCategorySpaceRoute
+  '/$lang/services/$category': typeof LangServicesCategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/$lang': typeof LangRouteWithChildren
+  '/$lang/contact': typeof LangContactRoute
+  '/$lang/gallery': typeof LangGalleryRoute
+  '/$lang/privacy': typeof LangPrivacyRoute
+  '/$lang/quote': typeof LangQuoteRoute
+  '/$lang/terms': typeof LangTermsRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/admin_/login': typeof AdminLoginRoute
+  '/admin_/set-password': typeof AdminSetPasswordRoute
+  '/$lang/': typeof LangIndexRoute
+  '/$lang/services/specific': typeof LangServicesSpecificRoute
+  '/$lang/services/': typeof LangServicesIndexRoute
+  '/$lang/services/$category/$space': typeof LangServicesCategorySpaceRoute
+  '/$lang/services/$category/': typeof LangServicesCategoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/$lang/contact'
+    | '/$lang/gallery'
+    | '/$lang/privacy'
+    | '/$lang/quote'
+    | '/$lang/terms'
+    | '/admin'
+    | '/admin/login'
+    | '/admin/set-password'
+    | '/$lang/'
+    | '/$lang/services/specific'
+    | '/$lang/services/'
+    | '/$lang/services/$category/$space'
+    | '/$lang/services/$category/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$lang/contact'
+    | '/$lang/gallery'
+    | '/$lang/privacy'
+    | '/$lang/quote'
+    | '/$lang/terms'
+    | '/admin'
+    | '/admin/login'
+    | '/admin/set-password'
+    | '/$lang'
+    | '/$lang/services/specific'
+    | '/$lang/services'
+    | '/$lang/services/$category/$space'
+    | '/$lang/services/$category'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/$lang'
+    | '/$lang/contact'
+    | '/$lang/gallery'
+    | '/$lang/privacy'
+    | '/$lang/quote'
+    | '/$lang/terms'
+    | '/_authenticated/admin'
+    | '/admin_/login'
+    | '/admin_/set-password'
+    | '/$lang/'
+    | '/$lang/services/specific'
+    | '/$lang/services/'
+    | '/$lang/services/$category/$space'
+    | '/$lang/services/$category/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  LangRoute: typeof LangRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminSetPasswordRoute: typeof AdminSetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +231,159 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang': {
+      id: '/$lang'
+      path: '/$lang'
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/': {
+      id: '/$lang/'
+      path: '/'
+      fullPath: '/$lang/'
+      preLoaderRoute: typeof LangIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/contact': {
+      id: '/$lang/contact'
+      path: '/contact'
+      fullPath: '/$lang/contact'
+      preLoaderRoute: typeof LangContactRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/gallery': {
+      id: '/$lang/gallery'
+      path: '/gallery'
+      fullPath: '/$lang/gallery'
+      preLoaderRoute: typeof LangGalleryRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/privacy': {
+      id: '/$lang/privacy'
+      path: '/privacy'
+      fullPath: '/$lang/privacy'
+      preLoaderRoute: typeof LangPrivacyRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/quote': {
+      id: '/$lang/quote'
+      path: '/quote'
+      fullPath: '/$lang/quote'
+      preLoaderRoute: typeof LangQuoteRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/terms': {
+      id: '/$lang/terms'
+      path: '/terms'
+      fullPath: '/$lang/terms'
+      preLoaderRoute: typeof LangTermsRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/admin_/login': {
+      id: '/admin_/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/set-password': {
+      id: '/admin_/set-password'
+      path: '/admin/set-password'
+      fullPath: '/admin/set-password'
+      preLoaderRoute: typeof AdminSetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$lang/services/': {
+      id: '/$lang/services/'
+      path: '/services'
+      fullPath: '/$lang/services/'
+      preLoaderRoute: typeof LangServicesIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/services/specific': {
+      id: '/$lang/services/specific'
+      path: '/services/specific'
+      fullPath: '/$lang/services/specific'
+      preLoaderRoute: typeof LangServicesSpecificRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/services/$category/': {
+      id: '/$lang/services/$category/'
+      path: '/services/$category'
+      fullPath: '/$lang/services/$category/'
+      preLoaderRoute: typeof LangServicesCategoryIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/services/$category/$space': {
+      id: '/$lang/services/$category/$space'
+      path: '/services/$category/$space'
+      fullPath: '/$lang/services/$category/$space'
+      preLoaderRoute: typeof LangServicesCategorySpaceRouteImport
+      parentRoute: typeof LangRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface LangRouteChildren {
+  LangContactRoute: typeof LangContactRoute
+  LangGalleryRoute: typeof LangGalleryRoute
+  LangPrivacyRoute: typeof LangPrivacyRoute
+  LangQuoteRoute: typeof LangQuoteRoute
+  LangTermsRoute: typeof LangTermsRoute
+  LangIndexRoute: typeof LangIndexRoute
+  LangServicesSpecificRoute: typeof LangServicesSpecificRoute
+  LangServicesIndexRoute: typeof LangServicesIndexRoute
+  LangServicesCategorySpaceRoute: typeof LangServicesCategorySpaceRoute
+  LangServicesCategoryIndexRoute: typeof LangServicesCategoryIndexRoute
+}
+
+const LangRouteChildren: LangRouteChildren = {
+  LangContactRoute: LangContactRoute,
+  LangGalleryRoute: LangGalleryRoute,
+  LangPrivacyRoute: LangPrivacyRoute,
+  LangQuoteRoute: LangQuoteRoute,
+  LangTermsRoute: LangTermsRoute,
+  LangIndexRoute: LangIndexRoute,
+  LangServicesSpecificRoute: LangServicesSpecificRoute,
+  LangServicesIndexRoute: LangServicesIndexRoute,
+  LangServicesCategorySpaceRoute: LangServicesCategorySpaceRoute,
+  LangServicesCategoryIndexRoute: LangServicesCategoryIndexRoute,
+}
+
+const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  LangRoute: LangRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminSetPasswordRoute: AdminSetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
